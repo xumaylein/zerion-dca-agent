@@ -145,7 +145,7 @@ function saveState(state) {
 // ─── Zerion CLI Wrapper ───────────────────────────────────────────────────────
 
 function runZerion(args, options = {}) {
-  const cmd = `node ${join(ROOT_DIR, "cli/index.js")} ${args.join(" ")}`;
+  const cmd = `node ${join(ROOT_DIR, "cli/zerion.js")} ${args.join(" ")}`;
   log(`[CLI] ${cmd}`);
   try {
     const output = execSync(cmd, {
@@ -175,7 +175,7 @@ function runZerion(args, options = {}) {
 
 async function analyzePortfolio(walletAddress) {
   log(`[Portfolio] Analyzing wallet ${walletAddress}...`);
-  const result = runZerion(["wallet", "analyze", walletAddress]);
+  const result = runZerion(["analyze", walletAddress]);
   if (result.error) {
     log(`[Portfolio] Warning: ${result.error}`);
     return null;
