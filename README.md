@@ -200,3 +200,47 @@ Both the MCP and CLI surfaces should handle:
 - upstream timeout or temporary unavailability
 
 See [mcp/README.md](./mcp/README.md) and [cli/README.md](./cli/README.md) for the concrete behavior used in this repo.
+
+## Demo: Dry-Run Execution Log
+
+The following is a real execution log of the agent running in `--dry-run` mode, demonstrating its policy enforcement and portfolio analysis capabilities:
+
+```text
+════════════════════════════════════════════════════════════
+  Zerion DCA Agent v1.0.0
+  Autonomous Dollar-Cost Averaging on Solana
+════════════════════════════════════════════════════════════
+[Config] From: USDC → To: SOL
+[Config] Amount per trade: 1 USDC
+[Config] Chain: solana
+[Config] Interval: every 24h
+[Config] Spend limit: $100 USD total
+[Config] Dry run: true
+[Policy] Active policy: dca-solana-policy
+[Policy] Allowed chains: solana
+[Policy] Expires: 2026-05-16T11:28:47.885Z
+[State] Trades executed so far: 0
+[State] Total spent: $0.00
+
+════════════════════════════════════════════════════════════
+[DCA] Trade #1
+[DCA] 1 USDC → SOL on solana
+[DCA] Time: 2026-04-16T11:28:47.890Z
+[Policy] ✅ All policy checks passed
+[Portfolio] Analyzing wallet BBwsHYnbUfDKpninmzd3NfdhGvUiF9ptNsUsH2JH9wwR...
+[CLI] node /home/ubuntu/zerion-dca-agent/cli/zerion.js analyze BBwsHYnbUfDKpninmzd3NfdhGvUiF9ptNsUsH2JH9wwR
+[Portfolio] Total value: $unknown
+[DCA] 🔵 DRY RUN — skipping actual swap
+
+════════════════════════════════════════════════════════════
+  DCA Agent Summary
+════════════════════════════════════════════════════════════
+  Total trades: 1
+  Total spent:  $0.00 USD
+  Started at:   2026-04-16T11:28:47.890Z
+  Last trade:   2026-04-16T11:28:48.751Z
+
+  Trade History:
+    #1 [2026-04-16T11:28:48.751Z] 1 USDC→SOL | dry_run | TX: N/A
+════════════════════════════════════════════════════════════
+```
